@@ -2,7 +2,7 @@
 import { locale, type LocaleProps } from '@/lib/i18n'
 import { useState, useEffect, useRef } from 'react'
 import { ArrowUpRight, Search, X, ChevronLeft, ChevronRight, MessageCircle, Phone } from 'lucide-react'
-import { categories, gallery, Category } from '@/lib/data'
+import { categories, gallery, Category, whatsappEnquiry } from '@/lib/data'
 import { Photo, ServiceCard } from './ui'
 export function ServiceDirectory({ lang, astrology = false }: LocaleProps & { astrology?: boolean }) {
   const { t, services } = locale(lang)
@@ -238,7 +238,7 @@ export function BookingForm({ lang }: LocaleProps) {
       t('Requirements: ') + (d.get('message') || t('To be discussed')),
     ].join('\n')
     window.open(
-      'https://wa.me/' + business.whatsapp + '?text=' + encodeURIComponent(msg),
+      whatsappEnquiry(msg),
       '_blank',
       'noopener,noreferrer',
     )
@@ -327,7 +327,7 @@ export function BookingForm({ lang }: LocaleProps) {
       )}
       <p className="text-xs text-muted mt-4">
         {t('Prefer speaking directly?')}{' '}
-        <a className="underline text-wine" href={'tel:' + business.dial}>
+        <a className="underline text-wine" href={business.phoneUrl}>
           <Phone size={12} className="inline" /> {business.phone}
         </a>
       </p>

@@ -31,7 +31,7 @@ for (const file of pageFiles) {
     if(lang==='hi'){
       const copy = [...html.replace(/<[^>]*>/g,'|').split('|'),
         ...Array.from(html.matchAll(/(?:alt|placeholder|aria-label)="([^"]+)"/g),x=>x[1])]
-      for(const text of copy) assert.ok(text.trim()==='EN' || !/[a-z]{2}/i.test(text.replaceAll(/&\w+;/g,'')),route+' '+text)
+      for(const text of copy) assert.ok(text.trim()==='EN' || /^[^ @]+@[^ @]+$/.test(text.trim()) || !/[a-z]{2}/i.test(text.replaceAll(/&\w+;/g,'')),route+' '+text)
     }
   }
 }

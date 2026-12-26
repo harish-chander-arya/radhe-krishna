@@ -9,13 +9,31 @@ export default function Home({ lang }: LocaleProps) {
   const featured = popular.map((p) => services.find((x) => x.slug === p.slug)!)
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            name: business.name,
+            telephone: business.dial,
+            email: business.email,
+            address: business.address,
+            contactPoint: {
+              '@type': 'ContactPoint',
+              contactType: t('WhatsApp'),
+              url: business.whatsappUrl,
+            },
+          }).replace(/</g, '\\u003c'),
+        }}
+      />
       <HeroCarousel lang={lang} />
       <section className="bg-paper border-y border-sand">
         <div className="shell grid grid-cols-2 lg:grid-cols-4 py-6 lg:py-8 gap-y-5">
           {[
             [t('Since 2000'), t('Serving families')],
             ['4.9/5', t('Listed Justdial rating')],
-            ['24', t('Rituals & consultations')],
+            [String(services.length), t('Rituals & consultations')],
             [t('Kolkata'), t('Home & venue pujas')],
           ].map(([v, l], i) => (
             <div

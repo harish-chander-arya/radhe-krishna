@@ -1,7 +1,8 @@
 import { locale, type LocaleProps } from '@/lib/i18n'
 import Link from 'next/link'
+import { whatsappEnquiry } from '@/lib/data'
 import { notFound } from 'next/navigation'
-import { ArrowUpRight, CheckCircle2, Phone } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, MessageCircle, Phone } from 'lucide-react'
 
 import { PageHero, Title, ServiceCard, CTA } from '@/components/ui'
 export default function Page({ lang, slug }: LocaleProps & { slug: string }) {
@@ -17,6 +18,7 @@ export default function Page({ lang, slug }: LocaleProps & { slug: string }) {
         title={s.title}
         description={s.description}
         image={s.image}
+        imageAlt={s.imageAlt}
       />
       <section className="section">
         <div className="shell grid lg:grid-cols-[1.2fr_.8fr] gap-10 lg:gap-20">
@@ -46,9 +48,17 @@ export default function Page({ lang, slug }: LocaleProps & { slug: string }) {
             </h2>
             <p className="copy mt-4">{t('share_your_preferred_date_and_location_for_an')}</p>
             <Link href={url('/booking/?service=' + s.slug)} className="btn w-full mt-7">
-              {t('Enquire now')} <ArrowUpRight size={16} />
+              {t('Book Now')} <ArrowUpRight size={16} />
             </Link>
-            <a href={'tel:' + business.dial} className="btn-outline w-full mt-3">
+            <a
+              href={whatsappEnquiry(t('serviceEnquiry').replace('{service}', s.title))}
+              className="btn-outline w-full mt-3"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageCircle size={16} /> {t('Enquire on WhatsApp')}
+            </a>
+            <a href={business.phoneUrl} className="btn-outline w-full mt-3">
               <Phone size={16} /> {t('Call Pandit Ji')}
             </a>
           </aside>

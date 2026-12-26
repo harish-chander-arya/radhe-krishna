@@ -52,13 +52,19 @@ export function Title({
     </div>
   )
 }
+// Keep long transliterated names intact when the image or card arrow narrows the column.
+function hasLongWord(title: string) {
+  return title.split(/\s+/).some(word => word.length >= 15)
+}
+
 export function PageHero({
   lang,
   title,
   label,
   description,
   image,
-}: LocaleProps & { title: string; label: string; description: string; image?: string }) {
+  imageAlt,
+}: LocaleProps & { title: string; label: string; description: string; image?: string; imageAlt?: string }) {
   const { t, url } = locale(lang)
   return (
     <section className="border-b border-sand hero-panel">
@@ -71,16 +77,22 @@ export function PageHero({
           <span>{label}</span>
         </div>
         <div className={'grid items-center gap-10 ' + (image ? 'lg:grid-cols-[1.05fr_.95fr]' : '')}>
-          <div>
+          <div className="min-w-0 [container-type:inline-size]">
             <p className="eyebrow mb-5">{label}</p>
-            <h1 className="headline !text-[52px] sm:!text-[76px] lg:!text-[90px] max-w-4xl">{title}</h1>
+            <h1
+              className={hasLongWord(title)
+                ? 'headline max-w-4xl !text-[min(52px,15cqi)] sm:!text-[min(76px,15cqi)] lg:!text-[min(90px,15cqi)]'
+                : 'headline !text-[52px] sm:!text-[76px] lg:!text-[90px] max-w-4xl'}
+            >
+              {title}
+            </h1>
             <p className="copy mt-5 max-w-xl">{description}</p>
           </div>
           {image && (
             <div className="h-64 sm:h-80 overflow-hidden rounded-t-[100px] rounded-br-[12px]">
               <Photo
                 name={image}
-                alt={label + t(' — illustrative devotional photograph')}
+                alt={imageAlt ?? label + t(' — illustrative devotional photograph')}
                 loading="eager"
               />
             </div>
@@ -106,7 +118,7 @@ export function ServiceCard({
     >
       <Photo
         name={service.image}
-        alt={service.title + t(' ritual illustration')}
+        alt={service.imageAlt ?? service.title + t(' ritual illustration')}
         className="absolute inset-0 transition duration-500 group-hover:scale-[1.05]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
@@ -115,8 +127,9 @@ export function ServiceCard({
           {t(service.category)}
         </span>
         <div className="flex items-end gap-3 justify-between mt-2">
-          <div>
-            <h3 className="font-display text-3xl sm:text-4xl font-semibold leading-none">
+          <div className="min-w-0 flex-1 [container-type:inline-size]">
+            <h3 className={'font-display font-semibold leading-none [overflow-wrap:anywhere] ' +
+              (hasLongWord(service.title) ? 'text-[min(30px,13cqi)] sm:text-[min(36px,13cqi)]' : 'text-3xl sm:text-4xl')}>
               {service.title}
             </h3>
             <p className="text-xs text-white/80 mt-2 leading-relaxed max-w-[300px]">
@@ -216,9 +229,17 @@ export function ContactInfo({ lang }: LocaleProps) {
     <div className="space-y-7">
       <div>
         <p className="eyebrow mb-3">{t('Call Pandit Ji')}</p>
-        <a href={'tel:' + business.dial} className="font-display text-4xl text-wine hover:underline">
+        <a href={business.phoneUrl} className="font-display text-4xl text-wine hover:underline">
           {business.phone}
         </a>
+        <div className="mt-3 grid justify-items-start gap-2 text-sm text-wine">
+          <a className="hover:underline" href={business.whatsappUrl}>
+            {t('WhatsApp')} {business.whatsapp}
+          </a>
+          <a className="break-all hover:underline" href={business.emailUrl}>
+            {business.email}
+          </a>
+        </div>
         <p className="copy mt-2">{t('discuss_your_ceremony_and_appointment_availability')}</p>
       </div>
       <div className="border-t border-sand pt-6">

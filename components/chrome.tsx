@@ -3,8 +3,9 @@ import { locale, type LocaleProps } from '@/lib/i18n'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
-import { ArrowUpRight, Phone, MapPin, Menu, X, MessageCircle, ArrowRight } from 'lucide-react'
+import { ArrowUpRight, Phone, Mail, MapPin, Menu, X, MessageCircle, ArrowRight } from 'lucide-react'
 
+import { whatsappEnquiry } from '@/lib/data'
 import LanguageSwitch from './LanguageSwitch'
 const navLinks = (t: (key: string) => string) => [
   [t('Home'), '/'],
@@ -27,10 +28,18 @@ export function Header({ lang }: LocaleProps) {
             {business.area}
             {t(', West Bengal')}
           </span>
-          <a className="flex gap-2 items-center hover:text-[#d9b578]" href={'tel:' + business.dial}>
-            <Phone size={12} />
-            {business.phone}
-          </a>
+          <div className="flex items-center gap-4">
+            <a href={business.emailUrl} aria-label={t('Email')} className="hover:text-gold">
+              <Mail size={15} />
+            </a>
+            <a href={business.whatsappUrl} aria-label={t('WhatsApp')} className="hover:text-gold">
+              <MessageCircle size={15} />
+            </a>
+            <a className="flex gap-2 items-center hover:text-[#d9b578]" href={business.phoneUrl}>
+              <Phone size={12} />
+              {business.phone}
+            </a>
+          </div>
         </div>
       </div>
       <div className="shell flex h-[82px] items-center justify-between gap-2">
@@ -157,9 +166,15 @@ export function Footer({ lang }: LocaleProps) {
               <h3 className="font-semibold mb-5">{t('Contact')}</h3>
               <a
                 className="text-sm block text-white/65 hover:text-white mb-3"
-                href={'tel:' + business.dial}
+                href={business.phoneUrl}
               >
                 {business.phone}
+              </a>
+              <a href={business.whatsappUrl} className="text-sm block text-white/65 hover:text-white mb-3">
+                {t('WhatsApp')} {business.whatsapp}
+              </a>
+              <a href={business.emailUrl} className="text-sm block text-white/65 hover:text-white mb-3 break-all">
+                {business.email}
               </a>
               <a
                 className="text-sm block text-white/65 hover:text-white leading-relaxed"
@@ -192,12 +207,7 @@ export function Footer({ lang }: LocaleProps) {
         </div>
       </footer>
       <a
-        href={
-          'https://wa.me/' +
-          business.whatsapp +
-          '?text=' +
-          encodeURIComponent(t('namaste_i_would_like_to_enquire_about_puja'))
-        }
+        href={whatsappEnquiry(t('namaste_i_would_like_to_enquire_about_puja'))}
         target="_blank"
         rel="noreferrer"
         className="hidden md:flex fixed right-6 bottom-6 z-40 rounded-full bg-[#167346] text-white h-14 w-14 items-center justify-center shadow-lg hover:scale-105 transition"
@@ -206,7 +216,7 @@ export function Footer({ lang }: LocaleProps) {
         <MessageCircle size={26} />
       </a>
       <div className="md:hidden fixed bottom-0 z-40 left-0 right-0 bg-paper border-t border-sand px-4 py-2 flex gap-3">
-        <a href={'tel:' + business.dial} className="btn-outline flex-1 !py-2">
+        <a href={business.phoneUrl} className="btn-outline flex-1 !py-2">
           <Phone size={16} /> {t('Call now')}
         </a>
         <Link href={url('/booking/')} className="btn flex-1 !py-2">

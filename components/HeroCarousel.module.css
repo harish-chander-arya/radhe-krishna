@@ -161,3 +161,19 @@
   .hero * { animation: none !important; transition: none !important; }
   .tracks [aria-current] span { background: var(--gold); }
 }
+
+.hero:lang(hi) .label { letter-spacing: .06em; font-size: 14px; }
+.hero:lang(hi) .copy h1 { font-size: clamp(36px, 5.2vw, 82px); line-height: 1.35; margin-block: 18px; }
+.hero:lang(hi) .copy em { font-style: normal; }
+.hero:lang(hi) .actions a { font-size: 15px; }
+@media (max-width: 639px) {
+  .hero:lang(hi) .label { font-size: 12px; }
+  .hero:lang(hi) .copy h1 { font-size: clamp(26px, 7.6vw, 42px); margin-block: 12px; }
+  .hero:lang(hi) .actions { gap: 8px; margin-top: 14px; }
+  .hero:lang(hi) .actions a { font-size: 13px; }
+  .hero:lang(hi) .actions a:first-child { padding: 12px; }
+}
+
+@media (min-width: 768px) and (max-width: 1499px) {
+  .controls { padding-right: 58px; }
+}

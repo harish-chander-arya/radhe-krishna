@@ -1,7 +1,0 @@
-import Link from 'next/link';
-import {ArrowUpRight} from 'lucide-react';
-import type {Metadata} from 'next';
-import {PageHero,Title,ServiceCard,CTA} from '@/components/ui';
-import {services} from '@/lib/data';
-export const metadata:Metadata={title:'Vedic Astrology'};
-export default function Page(){return <><PageHero label="Vedic astrology" title="Ancient wisdom. Personal guidance." description="Explore traditional Vedic astrological interpretations and spiritual practices with a personal consultation." image="astrology"/><section className="section"><div className="shell"><div className="grid lg:grid-cols-[1fr_350px] gap-8 items-end mb-12"><Title title="Find your consultation." description="Discuss birth charts, family traditions and auspicious dates. All astrological services are belief-based, not guaranteed predictions."/><div className="bg-night text-paper rounded-lg p-7"><p className="text-sm text-[#e2bc80]">Listed consultation fee</p><p className="font-display text-5xl mt-2">₹2,100</p><p className="text-xs text-white/60 mt-2">Confirm current charges before booking.</p><Link href="/booking/?service=kundali-analysis" className="btn !bg-[#e2bc80] !text-night mt-5">Enquire now <ArrowUpRight size={16}/></Link></div></div><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{services.filter(s=>s.category==='Astrology & remedies').map(s=><ServiceCard service={s} key={s.slug}/>)}</div></div></section><CTA/></>}

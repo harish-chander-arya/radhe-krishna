@@ -24,3 +24,34 @@ h1,h2,h3 {text-wrap:balance;}
 .gold-rule {height:1px;background:linear-gradient(90deg,transparent,#ad8650,transparent);}
 .grain {background-image:radial-gradient(rgba(173,134,80,.15) .65px,transparent .65px);background-size:8px 8px;}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important;}}
+
+:lang(hi):is(body, a[lang="hi"]) {
+  font-family: 'Noto Sans Devanagari Variable', 'Manrope Variable', sans-serif;
+}
+html[lang="hi"] body { line-height: 1.65; overflow-wrap: anywhere; }
+html[lang="hi"] :is(.font-display, .headline, h1, h2, h3) {
+  font-family: 'Noto Serif Devanagari Variable', serif;
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+html[lang="hi"] :is(.eyebrow, .uppercase, .tracking-wide, .tracking-widest) {
+  letter-spacing: .025em;
+  line-height: 1.7;
+}
+html[lang="hi"] .headline { font-size: clamp(1.95rem, 4.3vw, 3.8rem) !important; }
+html[lang="hi"] .copy { line-height: 1.9; }
+html[lang="hi"] :is(.btn, .btn-outline, .textlink, .field) { line-height: 1.65; }
+html[lang="hi"] .font-display.text-4xl { font-size: 1.75rem; }
+html[lang="hi"] .font-display.text-3xl { font-size: 1.45rem; }
+html[lang="hi"] .grid > * { min-width: 0; }
+html[lang="hi"] label { font-size: .9rem; line-height: 1.6; }
+html[lang="hi"] .text-xs { line-height: 1.65; }
+@media (max-width: 639px) {
+  html[lang="hi"] .font-display.text-4xl { font-size: 1.4rem; }
+  html[lang="hi"] .font-display.text-3xl { font-size: 1.3rem; }
+  html[lang="hi"] .textlink { flex-shrink: 0; }
+}
+
+header > div:first-child .shell { line-height: 17px; }
+html[lang="hi"] header .shell { letter-spacing: normal; }
+html[lang="hi"] .font-display.leading-none { line-height: 1.4; }

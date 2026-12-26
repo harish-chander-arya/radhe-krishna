@@ -65,4 +65,6 @@ export const gallery = [
   { image: 'pandit-akhilesh-radhe-krishna-shastri-salt-lake-city-sector-1-kolkata-pandits-31h5hdc6d1', category: 'Puja' },
   { image: 'pandit-akhilesh-radhe-krishna-shastri-salt-lake-city-sector-1-kolkata-astrologers-cc7gxnap2s', category: 'Puja' },
   { image: 'pandit-akhilesh-radhe-krishna-shastri-salt-lake-city-sector-1-kolkata-astrologers-obv88m27tr', category: 'Puja' },
+  { image: 'wedding', category: 'Weddings' },
+  { image: 'astrology', category: 'Astrology' },
 ];

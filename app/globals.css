@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {color-scheme:light;}
+html {scroll-behavior:smooth;}
+body {background:#faf7f0;color:#28211e;}
+::selection {background:#702a30;color:white;}
+:focus-visible {outline: 3px solid #ad8650;outline-offset:4px;}
+h1,h2,h3 {text-wrap:balance;}
+@layer components {
+.shell {@apply mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-[72px];}
+.section {@apply py-16 sm:py-24 lg:py-28;}
+.eyebrow {@apply text-[10px] sm:text-[11px] font-bold tracking-[.23em] uppercase text-wine flex items-center gap-3;}
+.eyebrow::before {content:"";width:28px;height:1px;background:#ad8650;flex-shrink:0;}
+.headline {@apply font-display font-semibold text-5xl sm:text-6xl lg:text-[70px] leading-[.96] tracking-[-.035em];}
+.copy {@apply text-muted text-sm sm:text-base leading-[1.85];}
+.btn {@apply inline-flex items-center justify-center gap-3 rounded-full bg-wine px-6 py-4 text-[13px] font-bold text-white transition hover:bg-[#522027] hover:-translate-y-0.5 active:translate-y-0 min-h-[50px];}
+.btn-outline {@apply inline-flex items-center justify-center gap-3 rounded-full border border-wine/40 px-6 py-4 text-[13px] font-bold text-wine transition hover:bg-wine hover:text-white min-h-[50px];}
+.textlink {@apply inline-flex items-center gap-2 text-sm font-bold text-wine border-b border-wine/40 pb-1 hover:border-wine transition;}
+.field {@apply w-full rounded-lg border border-[#d8cfc3] bg-white px-4 py-3.5 text-sm outline-none focus:border-wine focus:ring-2 focus:ring-wine/10;}
+.photo {@apply object-cover w-full h-full;}
+}
+.hero-panel {background:radial-gradient(circle at 5% 30%,#f6eedc 0,transparent 50%),#faf7f0;}
+.gold-rule {height:1px;background:linear-gradient(90deg,transparent,#ad8650,transparent);}
+.grain {background-image:radial-gradient(rgba(173,134,80,.15) .65px,transparent .65px);background-size:8px 8px;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important;}}
